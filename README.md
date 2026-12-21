@@ -1,16 +1,23 @@
 # Clément Deust
 
-AI architect. I build agent tooling and measure it: benchmarks with published losses, silent-failure hunts on real repos.
+**Solutions architect and founder building [ai-architect.tools](https://ai-architect.tools).**
 
-Latest: an A/B retrieval benchmark of memory stacks — [harness-comparison](https://github.com/cdeust/harness-comparison), cited in [claude-mem #3693](https://github.com/thedotmack/claude-mem/pull/3693), write-up at [ai-architect.tools/notes](https://ai-architect.tools/notes).
+I work with engineering teams on the parts of AI-assisted delivery that are hardest to trust: figuring out what a change will touch, deciding what needs to be checked, and showing what actually passed before it ships.
 
-Open source:
+I’ve spent about 15 years in software delivery, including native mobile and legacy modernization. One tool I built for a team became a daily step for technical analysts: they used it to trace the impact of a business request before handing the spec to developers. That’s the work I want to do more of: start with a real workflow, build alongside the people using it, and measure what gets easier to verify.
 
-- [thedotmack/claude-mem #3693](https://github.com/thedotmack/claude-mem/pull/3693): merged upstream on 2026-09-30. Observation search results are now grouped under day headers, so a match from months ago no longer reads as if it happened today. The `{ sort: false }` option of `groupByDate` keeps the relevance order. It came out of the same A/B retrieval work: in my benchmark, the largest source of wrong answers was stale stored knowledge served without any age signal.
-- [DeusData/codebase-memory-mcp #1832](https://github.com/DeusData/codebase-memory-mcp/pull/1832): merged upstream on 2026-09-25, shipping with the next patch release. It adds Markdown-to-file `REFERENCES_FILE` graph edges, with focused tests, after a documentation fan-in blind spot surfaced in my A/B retrieval work.
+## What I’m building
 
-Each repository has its own traced implementation and explanation of how it works and what it does: [Cortex](https://ai-architect.tools/notes/how-cortex-remembers) · [Cortex Viz](https://ai-architect.tools/projects/cortex-viz) · [Session Optimizer](https://ai-architect.tools/projects/session-optimizer) · [Codebase](https://ai-architect.tools/projects/codebase) · [Spec](https://ai-architect.tools/projects/spec) · [Zetetic Agents](https://ai-architect.tools/projects/zetetic).
+- **[Architect OS](https://github.com/cdeust/architect-os)** is my main project. It’s an open-source system for coordinating AI-assisted software changes with human approval, sandboxed execution, and evidence tied to the exact commit.
+- **[Spec](https://github.com/cdeust/ai-architect-mcp-spec)** turns a request into explicit acceptance criteria and checks that the plan covers them.
+- **[Codebase](https://github.com/cdeust/ai-architect-mcp-codebase)** maps symbols, dependencies, and likely impact in an existing repository.
+- **[Cortex](https://github.com/cdeust/Cortex)** gives coding agents local-first persistent memory with reproducible retrieval benchmarks.
 
-The losses are in there too: one evaluation suite returns NOT PRODUCTION-GRADE against its own target, one commit gate can be configured off, one session banner states three wrong numbers out of four. Each of these is a problem I am working on now.
+## How I test the work
 
-Tools: [Cortex](https://github.com/cdeust/Cortex) · [Zetetic Agents](https://github.com/cdeust/zetetic-team-subagents) · [ai-architect.tools](https://ai-architect.tools)
+- **[Verification journal: when passing tests weren’t enough](https://github.com/cdeust/architect-os/blob/561edd24f2cfb66fce64abebc17c5ee379ff2532/docs/design/journal/389.md).** Mutation testing exposed checks the suite wasn’t proving. The journal records what changed and which checks caught it afterward.
+- **[Memory retrieval A/B benchmark](https://github.com/cdeust/harness-comparison)** (archived). I published the misses as well as the wins. The work led to two merged upstream contributions: [date context in Claude Mem search](https://github.com/thedotmack/claude-mem/pull/3693) and [documentation references in Codebase Memory MCP](https://github.com/DeusData/codebase-memory-mcp/pull/1832).
+
+If your team is trying to make AI-assisted changes auditable on an existing codebase, I’d like to hear which check still sends you back to the diff even when CI is green.
+
+[ai-architect.tools](https://ai-architect.tools) · [Engineering notes](https://ai-architect.tools/notes) · [Zetetic Agents](https://github.com/cdeust/zetetic-team-subagents)
