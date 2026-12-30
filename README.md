@@ -1,10 +1,12 @@
 # Clément Deust
 
-**Forward Deployed Engineer and solutions architect at [AI Architect](https://ai-architect.tools).**
+**Founder & Solutions Architect at [ai-architect.tools](https://ai-architect.tools)**
+
+I’ve taken my open-source tools from software architecture to production, including the code, CI pipelines and DevOps work behind them. With clients, I work as a Forward Deployed Engineer alongside the people who will use the software.
 
 Before I propose a pilot, I spend time with the people doing the work. We follow a real request, see where the team loses time and agree on what a good result looks like. Sometimes a simpler form or a CI check solves the problem. Sometimes it’s worth testing AI.
 
-I design, build and deploy the workflow with the team. We compare similar cases against the same quality requirements, counting the time spent reviewing and correcting the output. If a draft takes an hour less to write but an extra hour to check, nobody has saved any time.
+I design, build and deploy the solution with the team. We compare similar cases against the same quality requirements, counting the time spent reviewing and correcting the output. If a draft takes an hour less to write but an extra hour to check, nobody has saved any time.
 
 For teams budgeting a migration, I start with a paid pilot on a representative module. That gives me a basis for a fixed price per deliverable.
 
@@ -12,7 +14,7 @@ For teams budgeting a migration, I start with a paid pilot on a representative m
 
 ## What I check before a change ships
 
-**Why a build stopped.** [Seven checks passed](https://ai-architect.tools/blog/seven-green-checks) on an earlier Architect OS build. The test and its expected answer could both point to the wrong repository. A separate review caught the problem. [The archived record](https://github.com/cdeust/architect-os/blob/14352fe76d649f2b26f9ea503d71d528d21ceb1f/steps/git-env-b/record.json) shows why the change stopped.
+**A build that stopped.** [Seven checks passed](https://ai-architect.tools/blog/seven-green-checks) on an earlier Architect OS build. The test and its expected answer could both point to the wrong repository. A separate review caught the problem. [The archived record](https://github.com/cdeust/architect-os/blob/14352fe76d649f2b26f9ea503d71d528d21ceb1f/steps/git-env-b/record.json) shows why the change stopped.
 
 **A change I approved.** On 30 December 2026, [Architect OS](https://github.com/cdeust/architect-os) completed its first full cycle on GitHub. A launcher found the repository root when run from source, but picked the `packages` directory after compilation. Claude Sonnet wrote the fix. A separate Claude Opus session reviewed it. I approved the intent, specification, plan and final pull request.
 
