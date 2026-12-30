@@ -1,23 +1,27 @@
 # Clément Deust
 
-**Solutions architect and founder building [ai-architect.tools](https://ai-architect.tools).**
+**I help engineering teams budget a code migration by migrating one representative module first.**
 
-I work with engineering teams on the parts of AI-assisted delivery that are hardest to trust: figuring out what a change will touch, deciding what needs to be checked, and showing what actually passed before it ships.
+I’m a solutions architect and the founder of [AI Architect](https://ai-architect.tools). We start with a short paid pilot on your own code. Together we agree on the behaviour to preserve, review the migrated code and measure the work. I use that evidence to quote a fixed price per deliverable.
 
-I’ve spent about 15 years in software delivery, including native mobile and legacy modernization. One tool I built for a team became a daily step for technical analysts: they used it to trace the impact of a business request before handing the spec to developers. That’s the work I want to do more of: start with a real workflow, build alongside the people using it, and measure what gets easier to verify.
+[Discuss a migration](https://ai-architect.tools/contact) · [See how the pilot works](https://ai-architect.tools/services#migrations)
 
-## What I’m building
+## Two examples from my own repositories
 
-- **[Architect OS](https://github.com/cdeust/architect-os)** is my main project. It’s an open-source system for coordinating AI-assisted software changes with human approval, sandboxed execution, and evidence tied to the exact commit.
-- **[Spec](https://github.com/cdeust/ai-architect-mcp-spec)** turns a request into explicit acceptance criteria and checks that the plan covers them.
-- **[Codebase](https://github.com/cdeust/ai-architect-mcp-codebase)** maps symbols, dependencies, and likely impact in an existing repository.
-- **[Cortex](https://github.com/cdeust/Cortex)** gives coding agents local-first persistent memory with reproducible retrieval benchmarks.
+**Porting a Swift engine to TypeScript.** I built a [Swift prototype](https://github.com/cdeust/ai-prd-builder), reworked the engine in a private Swift codebase, then [ported it to TypeScript](https://github.com/cdeust/ai-architect-mcp-spec/commit/a7660827c6ee5dac64731ca39e6e456e8ba0ad3d). The port became [AI Architect Spec](https://github.com/cdeust/ai-architect-mcp-spec). The first commit includes the validation rules I carried over.
 
-## How I test the work
+**Taking a change all the way through review with Claude.** On 30 December 2026, [Architect OS](https://github.com/cdeust/architect-os) completed its first full cycle on GitHub. A launcher found the repository root when run from source, but picked the `packages` directory after compilation. Claude Sonnet wrote the fix. A separate Claude Opus session reviewed it. I approved the intent, specification, plan and final pull request.
 
-- **[Verification journal: when passing tests weren’t enough](https://github.com/cdeust/architect-os/blob/561edd24f2cfb66fce64abebc17c5ee379ff2532/docs/design/journal/389.md).** Mutation testing exposed checks the suite wasn’t proving. The journal records what changed and which checks caught it afterward.
-- **[Memory retrieval A/B benchmark](https://github.com/cdeust/harness-comparison)** (archived). I published the misses as well as the wins. The work led to two merged upstream contributions: [date context in Claude Mem search](https://github.com/thedotmack/claude-mem/pull/3693) and [documentation references in Codebase Memory MCP](https://github.com/DeusData/codebase-memory-mcp/pull/1832).
+[Intent #454](https://github.com/cdeust/architect-os/pull/454) → [Spec #455](https://github.com/cdeust/architect-os/pull/455) → [Plan #457](https://github.com/cdeust/architect-os/pull/457) → [Build and review](https://github.com/cdeust/architect-os/actions/runs/52777686136) → [Gate](https://github.com/cdeust/architect-os/actions/runs/52780013866) → [Merged PR #458](https://github.com/cdeust/architect-os/pull/458)
 
-If your team is trying to make AI-assisted changes auditable on an existing codebase, I’d like to hear which check still sends you back to the diff even when CI is green.
+The [review report](https://github.com/cdeust/architect-os/blob/0cff64213b2bafbc0063847578c7978e840a9672/steps/launcher-root-delivered/report.md) records all seven acceptance criteria as met. Two were assessed by reading the code. That distinction matters when you decide what to ship.
 
-[ai-architect.tools](https://ai-architect.tools) · [Engineering notes](https://ai-architect.tools/notes) · [Zetetic Agents](https://github.com/cdeust/zetetic-team-subagents)
+## Engineering background
+
+I’ve spent about 15 years in software delivery, including native mobile development and legacy modernisation. A tool I built became part of the daily work of technical analysts. They used it to trace the impact of a business request before handing the spec to developers.
+
+- [AI Architect Codebase](https://github.com/cdeust/ai-architect-mcp-codebase) maps symbols and dependencies to help trace what a change could affect.
+- [Cortex](https://github.com/cdeust/Cortex) gives coding agents local-first memory. My [archived retrieval benchmark](https://github.com/cdeust/harness-comparison) led to merged contributions to [Claude Mem](https://github.com/thedotmack/claude-mem/pull/3693) and [Codebase Memory MCP](https://github.com/DeusData/codebase-memory-mcp/pull/1832).
+- [When passing tests weren’t enough](https://github.com/cdeust/architect-os/blob/561edd24f2cfb66fce64abebc17c5ee379ff2532/docs/design/journal/389.md) shows how mutation testing exposed gaps in our checks.
+
+[Engineering journal](https://ai-architect.tools/blog) · [Notes](https://ai-architect.tools/notes) · [Zetetic Agents](https://github.com/cdeust/zetetic-team-subagents)
